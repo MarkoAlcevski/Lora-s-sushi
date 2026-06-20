@@ -1,0 +1,27 @@
+"use client";
+
+import { useOrder } from "./order-context";
+
+export default function OrderButton({
+  children,
+  className = "",
+  onClick,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  onClick?: () => void;
+}) {
+  const { open } = useOrder();
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        open();
+        onClick?.();
+      }}
+      className={`inline-flex items-center justify-center gap-2 rounded-full border border-ink bg-ink px-8 py-4 text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-ivory transition-all duration-300 hover:-translate-y-0.5 hover:border-espresso hover:bg-espresso hover:shadow-[0_24px_60px_-28px_rgba(42,34,24,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-ink ${className}`}
+    >
+      {children}
+    </button>
+  );
+}
